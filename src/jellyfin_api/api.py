@@ -16,7 +16,7 @@ class AuthConfig:
     # Auth related
     server_url: str = ""
     access_token: str = ""
-    user_id = str = ""
+    user_id: str = ""
 
 
 class JellyfinAsyncClient:
@@ -101,7 +101,8 @@ class JellyfinAsyncClient:
                 **kwargs
             )
             response.raise_for_status()
-            return response.json()
+            # Playback report endpoints answer 204 No Content
+            return response.json() if response.content else {}
         finally:
             if close_after_request:
                 await client.aclose()
@@ -114,6 +115,10 @@ class JellyfinAsyncClient:
         if params is not None:
             url = add_query_params(url, params)
         return url
+
+    async def get_item(self, item_id: str) -> dict:
+        """ Item details including MediaSources/MediaStreams (audio and subtitle tracks) """
+        return await self.request("GET", f"/Users/{self.auth_config.user_id}/Items/{item_id}")
 
     def create_items_image_url(self, item_id: str, image_type: str, params: dict = None) -> str:
         url = self._create_full_url(self.auth_config.server_url, f"/Items/{item_id}/Images/{image_type}")

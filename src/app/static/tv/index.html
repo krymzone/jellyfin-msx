@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jellyfin TV</title>
+  <link rel="stylesheet" href="/tv/static/style.css?v=3">
+</head>
+<body>
+  <div id="app"></div>
+
+  <video id="video" playsinline></video>
+  <div id="osd" class="hidden">
+    <div id="osd-title"></div>
+    <div id="osd-bar"><div id="osd-fill"></div></div>
+    <div id="osd-time"></div>
+    <div id="osd-help">OK pause/play &nbsp; &#9664; &#9654; seek 10s &nbsp; &#9660; audio / subtitles &nbsp; Back exit</div>
+  </div>
+
+  <div id="chooser" class="hidden">
+    <div id="chooser-box">
+      <h2 id="chooser-title"></h2>
+      <div id="chooser-list"></div>
+    </div>
+  </div>
+  <div id="toast" class="hidden"></div>
+
+  <!-- HLS playback for browsers without native HLS. Pinned version. -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+  <script src="/tv/static/app.js?v=3"></script>
+</body>
+</html>

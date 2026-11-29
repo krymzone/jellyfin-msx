@@ -10,6 +10,7 @@ from msx_models.plugins.input_plugin import InputPluginAction, InputPlugin
 from msx_models.response import Response, ResponseBody
 from msx_models.utils import add_query_params
 
+from app.endpoints.player import KEY_PREF_AUDIO, KEY_PREF_SUBTITLE
 from app.endpoints.utils import build_msx_uri
 
 
@@ -114,6 +115,7 @@ async def login(id: str, data: Annotated[Credentials, Body(embed=True)], jellyfi
 async def server_info_json(request: Request, user_session: UserSessionDep):
     auth_data = await user_session.get_auth_data()
     logout_url = build_msx_uri(str(request.url_for("logout")))
+    reset_url = build_msx_uri(str(request.url_for("reset_preferences")))
 
     return ContentRoot(
         type=ContentRoot.Type.list.value,
@@ -130,6 +132,13 @@ async def server_info_json(request: Request, user_session: UserSessionDep):
                     label="Logout",
                     enumerate=False,
                     action=f"execute:accurate:{logout_url}",
+                ),
+                ContentItem(
+                    type=ContentItem.Type.default,
+                    layout="0,4,12,1",
+                    label="Forget remembered audio/subtitle language",
+                    enumerate=False,
+                    action=f"execute:accurate:{reset_url}",
                 )
             ]
         )]
@@ -145,4 +154,14 @@ async def logout(user_session: UserSessionDep):
                 action="[info:Successfully logged out|reload]",
             )
         )
+    )
+
+
+@router.post("/reset_preferences")
+async def reset_preferences(user_session: UserSessionDep):
+    # Empty value == not set (UserSession.get_key treats falsy values as missing)
+    await user_session.set_key(KEY_PREF_AUDIO, "")
+    await user_session.set_key(KEY_PREF_SUBTITLE, "")
+    return Response(
+        response=ResponseBody(data=dict(action="info:Audio/subtitle preference cleared"))
     )

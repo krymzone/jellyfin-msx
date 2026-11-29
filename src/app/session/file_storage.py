@@ -14,8 +14,8 @@ class SessionFileStorage(BaseSessionStorage):
         app_config = AppConfig()
         self.folder = app_config.session_file_storage_path
 
-        if not os.path.exists(self.folder):
-            os.mkdir(self.folder)
+        # makedirs: the default /tmp/... path does not exist on Windows
+        os.makedirs(self.folder, exist_ok=True)
 
     def _get_session_path_object(self, key) -> Path:
         return Path(self.folder) / f"{key}.json"
@@ -42,4 +42,5 @@ class SessionFileStorage(BaseSessionStorage):
 
     async def clear(self, session_key: str) -> None:
         session_file = self._get_session_path_object(session_key)
-        await session_file.unlink()
+        if await session_file.exists():
+            await session_file.unlink()
