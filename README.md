@@ -83,7 +83,7 @@ MSX `menu.json`). Quickest way I found to set this up is creating a repo similar
 
 You stay signed in on that TV until you choose *Log out* on the home page.
 
-## Run on Linux / macOS
+## Run on Linux / macOS (Not tested - should work)
 
 ```
 cd src
