@@ -69,8 +69,8 @@ light web page instead, over plain http, built for a TV remote:
    the PC in your router is recommended).
 4. On the TV browser open `http://192.168.x.x:8000/tv/` and sign in (see below).
 
-You can also launch the page from MSX with a `link:` action (e.g. `"action": "link:http://192.168.x.x:8000/tv/"` in an
-MSX `menu.json`).
+You can also launch the page from MSX with a `link:` action (essentially what I'm doing for my personal build) (e.g. `"action": "link:http://192.168.x.x:8000/tv/"` in an
+MSX `menu.json`). Quickest way I found to set this up is creating a repo similar to [this](https://github.com/krymzone/msx) and using github pages to access github.io from MSX.
 
 ### Signing in
 
